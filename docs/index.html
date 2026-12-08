@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeDocs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Literata:opsz,wght@7..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.demo-banner{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;max-width:min(560px,52vw);margin:0;padding:.35rem .9rem;border-radius:999px;font:12px/1.35 system-ui,sans-serif;background:#fff4d6;color:#3d3420;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}.demo-banner a{color:inherit}@media (max-width:900px){.demo-banner{display:none}}</style>
+</head>
+<body>
+<p class="demo-banner">Live demo: the retrieval, grounding and extractive answers run in your browser. No LLM is called here; <a href="https://github.com/mkxckd/tradedocs-ai">see the repo</a> to run the full API.</p>
+<header class="masthead">
+  <a class="wordmark" href="index.html">TradeDocs</a>
+  <nav aria-label="Main">
+    <button class="link-btn only-narrow" id="open-library" type="button" aria-controls="library" aria-expanded="false">Documents</button>
+    <a href="index.html" aria-current="page">Assistant</a>
+    <a href="dashboard.html">Evaluation</a>
+  </nav>
+</header>
+
+<div class="desk">
+  <aside class="library" id="library" aria-labelledby="library-title">
+    <div class="library-head">
+      <h2 id="library-title">Documentation</h2>
+      <button class="link-btn only-narrow" id="close-library" type="button">Close</button>
+    </div>
+    <label class="visually-hidden" for="filter">Filter documents</label>
+    <input id="filter" type="search" placeholder="Filter by title or tag" autocomplete="off">
+    <div id="shelves" class="shelves"><p class="quiet">Loading documents…</p></div>
+  </aside>
+
+  <main class="conversation" aria-labelledby="ask-title">
+    <div class="thread" id="thread" aria-live="polite">
+      <section class="welcome" id="welcome">
+        <h1 id="ask-title">Ask the TradeFlow docs</h1>
+        <p>Answers quote the documentation and cite every sentence. If the docs don't cover a question, the assistant says so instead of guessing.</p>
+        <div class="examples" id="examples">
+          <button type="button">Why am I getting HTTP 429 errors?</button>
+          <button type="button">How long do access tokens last?</button>
+          <button type="button">Compare the current Orders rate limit with the previous version.</button>
+          <button type="button">I lost my phone with my authenticator app. How do I get back in?</button>
+          <button type="button">What caused the April 2025 latency incident?</button>
+          <button type="button">Can I stake crypto on TradeFlow?</button>
+        </div>
+      </section>
+    </div>
+    <form class="composer" id="composer">
+      <label class="visually-hidden" for="question">Your question</label>
+      <textarea id="question" rows="1" maxlength="4000" placeholder="Ask about the API, trading, accounts or security" required></textarea>
+      <button type="submit" class="ask">Ask</button>
+    </form>
+  </main>
+
+  <aside class="reader" id="reader" aria-labelledby="reader-title" tabindex="-1">
+    <div class="reader-empty" id="reader-empty">
+      <h2>Source</h2>
+      <p>Select a citation or a document and it opens here, with the quoted sentences highlighted.</p>
+    </div>
+    <article id="reader-doc" hidden>
+      <div class="reader-bar">
+        <button class="link-btn only-phone" id="close-reader" type="button">Back to answer</button>
+      </div>
+      <h2 id="reader-title"></h2>
+      <p class="doc-meta" id="reader-meta"></p>
+      <div class="versions" id="reader-versions"></div>
+      <div class="doc-body" id="reader-body"></div>
+      <div class="tags" id="reader-tags"></div>
+    </article>
+  </aside>
+</div>
+
+<template id="turn-template">
+  <article class="turn">
+    <h2 class="q"></h2>
+    <div class="a"></div>
+  </article>
+</template>
+<script src="backend.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

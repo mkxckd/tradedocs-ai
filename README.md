@@ -4,6 +4,8 @@ An evidence-grounded question-answering assistant over fictional, versioned docu
 
 Available as a REST API with a web UI, and as an **MCP server**, so AI agents can use it as a tool.
 
+**Live demo:** https://mkxckd.github.io/tradedocs-ai/ (retrieval, grounding and extractive answers run in the browser; see [Static demo](#static-demo)).
+
 ## How it works
 
 ```text
@@ -67,6 +69,14 @@ What the numbers say:
 - The extractive generator sometimes quotes a relevant but less useful sentence, which is why fact recall is the lowest metric. An LLM generator should do better; it is supported but not part of these measured numbers.
 
 Limitations: the corpus and questions were written by the author, so the set is small and not independent. These results show the system behaves as designed; they are not evidence of production quality.
+
+## Static demo
+
+`python scripts/export_static_demo.py` exports the corpus, the fitted LSA model and the evaluation results to
+`docs/demo-data.json`, and copies the web UI into `docs/` for GitHub Pages. `static/backend.js` is a JavaScript port of
+the retrieval, grounding and extractive-answer pipeline that serves the UI's API calls in the browser.
+`python scripts/check_static_parity.py` runs every evaluation question through both the Python pipeline and the port
+and checks the answers, citations and refusals match (93/93). The live demo has no LLM; run the API for that.
 
 ## Run it
 

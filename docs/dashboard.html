@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeDocs evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Literata:opsz,wght@7..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.demo-banner{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;max-width:min(560px,52vw);margin:0;padding:.35rem .9rem;border-radius:999px;font:12px/1.35 system-ui,sans-serif;background:#fff4d6;color:#3d3420;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}.demo-banner a{color:inherit}@media (max-width:900px){.demo-banner{display:none}}</style>
+</head>
+<body>
+<p class="demo-banner">Live demo: the retrieval, grounding and extractive answers run in your browser. No LLM is called here; <a href="https://github.com/mkxckd/tradedocs-ai">see the repo</a> to run the full API.</p>
+<header class="masthead">
+  <a class="wordmark" href="index.html">TradeDocs</a>
+  <nav aria-label="Main">
+    <a href="index.html">Assistant</a>
+    <a href="dashboard.html" aria-current="page">Evaluation</a>
+  </nav>
+</header>
+
+<main class="report">
+  <header class="report-head">
+    <h1>How well it works</h1>
+    <p id="intro">Loading the latest evaluation…</p>
+  </header>
+
+  <section aria-labelledby="results-title">
+    <h2 id="results-title">Held-out test questions</h2>
+    <dl class="bars" id="results"></dl>
+  </section>
+
+  <section aria-labelledby="ablation-title">
+    <h2 id="ablation-title">Which retriever finds the right document</h2>
+    <p class="section-note">Each mode ranks the corpus for the same test questions. MRR rewards putting the right document first.</p>
+    <div class="table-wrap"><table id="ablation">
+      <thead><tr><th scope="col">Retriever</th><th scope="col">Right document first</th><th scope="col">In the top 5</th><th scope="col">MRR</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="fails-title">
+    <h2 id="fails-title">Where it falls short</h2>
+    <p class="section-note">Every test question the system got wrong, as recorded by the last evaluation run.</p>
+    <ol class="fails" id="fails"></ol>
+  </section>
+
+  <section aria-labelledby="usage-title">
+    <h2 id="usage-title">Usage on this server</h2>
+    <p class="section-note">Live numbers from questions asked here, stored in local SQLite.</p>
+    <dl class="usage" id="usage"></dl>
+  </section>
+</main>
+<script src="backend.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
